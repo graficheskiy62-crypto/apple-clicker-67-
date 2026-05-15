@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Яблочный Кликер 🍎</title>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Golos Text', 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #d32f2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .score-label {
+            font-size: 38px;
+            font-weight: 700;
+            color: #d32f2f;
+            transition: transform 0.1s ease;
+        }
+        .apple-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 140px;
+            line-height: 1;
+            padding: 0;
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+        .apple-btn:active {
+            transform: scale(0.90);
+        }
+        .shop-info {
+            font-size: 16px;
+            color: #666666;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .buy-btn {
+            background-color: #d32f2f;
+            color: #ffffff;
+            border: 2px solid #d32f2f;
+            padding: 14px 32px;
+            font-size: 18px;
+            font-family: inherit;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 220px;
+            text-align: center;
+        }
+        .buy-btn:hover:not(:disabled) {
+            background-color: #b71c1c;
+            border-color: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 47, 47, 0.25);
+        }
+        .buy-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .buy-btn:disabled {
+            background-color: #f8f8f8;
+            color: #b0b0b0;
+            border-color: #e0e0e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="score-label" id="score">🍎 0</div>
+        
+        <button class="apple-btn" id="clickBtn">🍎</button>
+        
+        <p class="shop-info">МАГАЗИН<br>купить улучшение (+1) за клик</p>
+        
+        <button class="buy-btn" id="buyBtn">магазин 10</button>
+    </div>
+
+    <script>
+        // ── Состояние игры ─────────
+        let score = 0;
+        let clickPower = 1; // Теперь ровно +1 за клик
+        let price = 10;
+
+        const scoreEl = document.getElementById('score');
+        const clickBtn = document.getElementById('clickBtn');
+        const buyBtn = document.getElementById('buyBtn');
+
+        function formatNumber(num) {
+            if (num === Infinity) return '∞';
+            return num.toLocaleString('ru-RU');
+        }
+
+        function updateUI() {
+            scoreEl.innerHTML = `🍎 ${formatNumber(score)}`;
+            buyBtn.textContent = `магазин ${formatNumber(price)}`;
+            buyBtn.disabled = score < price;
+        }
+
+        function on_click() {
+            score += clickPower;
+            updateUI();
+            
+            // Лёгкая анимация счёта
+            scoreEl.style.transform = 'scale(1.08)';
+            setTimeout(() => scoreEl.style.transform = 'scale(1)', 100);
+        }
+
+        function buy() {
+            if (score >= price) {
+                score -= price;
+                clickPower += 1;
+                price = Math.floor(price * 1.5);
+                updateUI();
+            }
+        }
+
+        clickBtn.addEventListener('click', on_click);
+        buyBtn.addEventListener('click', buy);
+
+        // Инициализация при загрузке (строго с 0)
+        updateUI();
+    </script>
+</body>
+</html>
